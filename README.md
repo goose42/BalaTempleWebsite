@@ -1,0 +1,52 @@
+# Sri BalaTripuraSundari Temple Website (`balatemple.com`)
+
+Code-managed rebuild of [balatemple.com](https://www.balatemple.com) using **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, configured for **free static hosting on Render.com** (`output: "export"`).
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Build & Typecheck
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
+
+`npm run build` outputs the fully static site to `./out/`.
+
+## Deploying on Render.com (Free Static Site)
+
+1. Push this repository to GitHub.
+2. In Render, create a new **Blueprint** (auto-detects `render.yaml`) or a **Static Site**:
+   - **Build Command:** `npm ci && npm run build`
+   - **Publish Directory:** `out`
+3. Add your custom domain (`balatemple.com` & `www.balatemple.com`) in Render's domain settings and update DNS records when ready to cut over from Wix.
+
+> **Why Static Site ($0/mo) instead of Web Service?**
+> Both have a free Render tier, but a **Static Site** serves pre-built HTML/CSS/JS over a CDN with **no sleeping and zero cold starts**. A free **Web Service** runs a Node.js process that sleeps after 15 minutes of inactivity (~50s wake-up delay). When you later add live RSVP emails or an admin dashboard, remove `output: "export"` from `next.config.ts` and switch to a Web Service (or keep the static site and call an external API/service).
+
+## Pending `<TO BE ADDED>` Items
+
+Search the codebase for `<TO BE ADDED>` to locate everything intentionally left blank pending follow-up details or Wix exports:
+
+- **Address / PIN code & email** (`src/data/temple.ts`, `src/components/Footer.tsx`, `src/app/contact-us/page.tsx`) — confirm `603209` vs `603204` and contact email.
+- **Donation / bank / UPI / QR details** (`src/data/temple.ts`, `src/components/Footer.tsx`, `src/app/contact-us/page.tsx`) — confirm official Trust vs. individual account details.
+- **5 Koti Archana PDFs & 30:24 MP3 recording** (`src/data/koti-archana.ts`) — legacy Wix PDF viewer is deprecated; export original files from Wix and place in `public/pdf/` and `public/audio/` (or external CDN/Cloudflare R2).
+- **3 Gallery MP4 videos** (`src/data/gallery.ts`) — poster images are already mirrored locally; export original MP4 files from Wix Media Manager when ready.
+- **Covid Etiquettes section** (`src/app/contact-us/page.tsx`) — confirm whether to populate or remove.
+
+## Project Structure
+
+- `src/app/` — Next.js App Router pages (`/`, `/about-temple`, `/koti-archana`, `/events`, `/gallery`, `/newsroom`, `/newsroom/[slug]`, `/contact-us`), plus `sitemap.ts` and `robots.ts`
+- `src/components/` — `Header` (with native `<dialog>` scroll-snap mobile drawer), `Footer`, `GalleryClient` (with native `<dialog>` lightbox), `NewsroomClient`, `PendingBadge`
+- `src/data/` — Typed content modules (`temple.ts`, `ashtotram.ts`, `events.ts`, `gallery.ts`, `posts.ts`, `koti-archana.ts`)
+- `src/lib/ics.ts` — RFC-5545 `.ics` calendar export helper ready for upcoming events
+- `public/images/` — 35 locally mirrored images from the live site
+- `render.yaml` — Render.com Static Site Blueprint with legacy Wix URL redirects
