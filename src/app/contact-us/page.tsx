@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { TEMPLE_INFO } from "@/data/temple";
 import { PendingBadge } from "@/components/PendingBadge";
+import { LocalizedText } from "@/components/LocalizedText";
+import { LocalizedImage } from "@/components/LocalizedImage";
+import { LocalizedIframe } from "@/components/LocalizedIframe";
+import { DocumentTitle } from "@/components/DocumentTitle";
+import { UI } from "@/i18n/dictionary";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -11,9 +16,10 @@ export const metadata: Metadata = {
 export default function ContactUsPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <DocumentTitle title={UI.nav.contactUs} />
       <header className="border-b border-temple-border pb-6 text-center">
         <h1 className="text-3xl font-bold text-temple-navy sm:text-4xl">
-          Contact Us
+          <LocalizedText value={UI.contact.title} />
         </h1>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <a
@@ -22,13 +28,13 @@ export default function ContactUsPage() {
             rel="noopener noreferrer"
             className="rounded bg-temple-navy px-5 py-2 text-sm font-semibold text-white transition hover:bg-temple-navy-dark"
           >
-            Get Directions
+            <LocalizedText value={UI.contact.getDirections} />
           </a>
           <a
             href="#covidetiquettes"
             className="rounded border border-temple-border bg-temple-ice-light px-5 py-2 text-sm font-medium text-temple-navy hover:bg-temple-ice"
           >
-            Covid Etiquettes
+            <LocalizedText value={UI.contact.covidEtiquettes} />
           </a>
         </div>
       </header>
@@ -37,33 +43,36 @@ export default function ContactUsPage() {
         {/* Temple Photo & Contact Info */}
         <div className="space-y-6">
           <div className="overflow-hidden rounded-lg border border-temple-border bg-temple-ice-light shadow-sm">
-            <img
+            <LocalizedImage
               src="/images/contact-temple.jpg"
-              alt="Sri BalaTripuraSundari Temple exterior"
+              alt={{
+                en: "Sri BalaTripuraSundari Temple exterior",
+                ta: "ஸ்ரீ பாலாத்ரிபுரசுந்தரி ஆலய வெளித்தோற்றம்",
+              }}
               className="w-full object-cover"
             />
           </div>
 
           <div className="rounded-lg border border-temple-border bg-temple-ice-light p-6">
             <h2 className="text-xl font-semibold text-temple-navy">
-              {TEMPLE_INFO.nameEn}
+              <LocalizedText value={TEMPLE_INFO.name} />
             </h2>
-            <p className="mt-1 text-base font-medium text-temple-blue-mid">
-              {TEMPLE_INFO.nameTa}
-            </p>
 
             <address className="mt-4 space-y-0.5 text-sm not-italic leading-relaxed text-temple-slate">
-              <p>Sattamangalam Padappai Road,</p>
-              <p>Sattamangalam, Maraimalai Nagar,</p>
-              <p>Kanchipuram District,</p>
+              {TEMPLE_INFO.address.slice(0, 3).map((line) => (
+                <LocalizedText key={line.en} as="p" value={line} />
+              ))}
               <p>
-                Tamil Nadu <PendingBadge label="<TO BE ADDED>" />
+                <LocalizedText value={TEMPLE_INFO.address[3]} />{" "}
+                <PendingBadge label={UI.pending.label} />
               </p>
             </address>
 
             <div className="mt-4 space-y-1.5 text-sm text-temple-slate">
               <p>
-                <strong>Phone:</strong>{" "}
+                <strong>
+                  <LocalizedText value={UI.contact.phone} />:
+                </strong>{" "}
                 <a
                   href={TEMPLE_INFO.phoneHref}
                   className="font-medium text-temple-navy underline-offset-4 hover:underline"
@@ -72,15 +81,22 @@ export default function ContactUsPage() {
                 </a>
               </p>
               <p>
-                <strong>Email:</strong> <PendingBadge label="<TO BE ADDED>" />
+                <strong>
+                  <LocalizedText value={UI.contact.email} />:
+                </strong>{" "}
+                <PendingBadge label={UI.pending.label} />
               </p>
               <p>
-                <strong>{TEMPLE_INFO.timings.morningLabel}:</strong>{" "}
-                {TEMPLE_INFO.timings.morning}
+                <strong>
+                  <LocalizedText value={TEMPLE_INFO.timings.morningLabel} />:
+                </strong>{" "}
+                <LocalizedText value={TEMPLE_INFO.timings.morning} />
               </p>
               <p>
-                <strong>{TEMPLE_INFO.timings.eveningLabel}:</strong>{" "}
-                {TEMPLE_INFO.timings.evening}
+                <strong>
+                  <LocalizedText value={TEMPLE_INFO.timings.eveningLabel} />:
+                </strong>{" "}
+                <LocalizedText value={TEMPLE_INFO.timings.evening} />
               </p>
             </div>
           </div>
@@ -89,53 +105,77 @@ export default function ContactUsPage() {
         {/* Map Embed & Donation Placeholder */}
         <div className="space-y-6">
           <div className="overflow-hidden rounded-lg border border-temple-border bg-white shadow-sm">
-            <iframe
+            <LocalizedIframe
               src={TEMPLE_INFO.links.googleMapsEmbed}
-              title="Map showing Sri BalaTripuraSundari Temple location"
+              title={UI.contact.mapTitle}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-80 w-full border-0"
             />
-            <div className="flex items-center justify-between bg-temple-ice-light px-4 py-3 text-sm">
-              <span className="text-temple-slate">Sattamangalam, Maraimalai Nagar</span>
+            <div className="flex items-center justify-between gap-2 bg-temple-ice-light px-4 py-3 text-sm">
+              <span className="text-temple-slate">
+                <LocalizedText value={UI.contact.location} />
+              </span>
               <a
                 href={TEMPLE_INFO.links.googleMapsDirections}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-temple-blue-mid hover:text-temple-navy hover:underline"
+                className="shrink-0 font-semibold text-temple-blue-mid hover:text-temple-navy hover:underline"
               >
-                Open Maps →
+                <LocalizedText value={UI.contact.openMaps} />
               </a>
             </div>
           </div>
 
           <div className="rounded-lg border border-dashed border-amber-500/70 bg-amber-50/60 p-6">
             <h2 className="text-lg font-semibold text-temple-navy">
-              Contributions &amp; Donations
+              <LocalizedText value={UI.contact.contributions} />
             </h2>
-            <p className="mt-1 text-xs text-temple-muted">
-              Official bank account, IFSC, UPI ID, and QR code will be confirmed and added here.
-            </p>
+            <LocalizedText
+              as="p"
+              value={UI.contact.contributionsNote}
+              className="mt-1 text-xs text-temple-muted"
+            />
             <dl className="mt-4 space-y-2 text-sm text-temple-slate">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <dt className="font-medium">Account / Trust Name</dt>
-                <dd><PendingBadge label="<TO BE ADDED>" /></dd>
+                <dt className="font-medium">
+                  <LocalizedText value={UI.contact.accountName} />
+                </dt>
+                <dd>
+                  <PendingBadge label={UI.pending.label} />
+                </dd>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <dt className="font-medium">Bank &amp; Branch</dt>
-                <dd><PendingBadge label="<TO BE ADDED>" /></dd>
+                <dt className="font-medium">
+                  <LocalizedText value={UI.contact.bankBranch} />
+                </dt>
+                <dd>
+                  <PendingBadge label={UI.pending.label} />
+                </dd>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <dt className="font-medium">IFSC Code</dt>
-                <dd><PendingBadge label="<TO BE ADDED>" /></dd>
+                <dt className="font-medium">
+                  <LocalizedText value={UI.contact.ifsc} />
+                </dt>
+                <dd>
+                  <PendingBadge label={UI.pending.label} />
+                </dd>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <dt className="font-medium">Account Number</dt>
-                <dd><PendingBadge label="<TO BE ADDED>" /></dd>
+                <dt className="font-medium">
+                  <LocalizedText value={UI.contact.accountNumber} />
+                </dt>
+                <dd>
+                  <PendingBadge label={UI.pending.label} />
+                </dd>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <dt className="font-medium">UPI / GPay / Paytm</dt>
-                <dd><PendingBadge label="<TO BE ADDED>" /></dd>
+                <dt className="font-medium">
+                  <LocalizedText value={UI.contact.upi} />
+                </dt>
+                <dd>
+                  <PendingBadge label={UI.pending.label} />
+                </dd>
               </div>
             </dl>
           </div>
@@ -149,17 +189,18 @@ export default function ContactUsPage() {
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-semibold text-temple-navy">
-            Covid Etiquettes
+            <LocalizedText value={UI.contact.covidEtiquettes} />
           </h2>
           <PendingBadge
-            label="<TO BE ADDED>"
-            detail="Confirm whether this section is still needed"
+            label={UI.pending.label}
+            detail={UI.contact.covidPendingDetail}
           />
         </div>
-        <p className="mt-2 text-sm text-temple-muted">
-          Placeholder section preserved 1:1 from the Wix Contact Us page anchor. Update
-          with visitor etiquette guidelines or remove if no longer required.
-        </p>
+        <LocalizedText
+          as="p"
+          value={UI.contact.covidText}
+          className="mt-2 text-sm text-temple-muted"
+        />
       </section>
     </div>
   );

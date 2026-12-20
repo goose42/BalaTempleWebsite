@@ -21,6 +21,25 @@ npm run build
 
 `npm run build` outputs the fully static site to `./out/`.
 
+## Testing
+
+```bash
+npm test              # Vitest unit/data tests
+npm run test:watch    # Vitest in watch mode
+npm run test:coverage # Coverage report (text + HTML in ./coverage)
+npm run test:e2e      # Build static export and run Playwright E2E tests
+npm run test:all      # Unit tests followed by E2E tests
+```
+
+- **Unit tests** (`tests/unit/`) cover the ICS calendar builder, data integrity (posts, gallery assets, events, temple info), sitemap/robots, and `render.yaml`.
+- **E2E tests** (`tests/e2e/`) exercise the static export through a local server that mirrors `render.yaml` redirects/headers, covering every route, navigation, mobile menu, gallery lightbox/filters, newsroom filters, redirects, and headers.
+- Playwright requires Chromium once per machine: `npx playwright install chromium`.
+- To run the same E2E suite against the live deployment:
+
+```bash
+PLAYWRIGHT_BASE_URL=https://bala-temple-website-2im5.onrender.com npm run test:e2e
+```
+
 ## Deploying on Render.com (Free Static Site)
 
 1. Push this repository to GitHub.

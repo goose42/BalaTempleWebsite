@@ -19,6 +19,21 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Bilingual text: each string is rendered in both languages and only the
+   active one is displayed. `html[data-lang]` is set before first paint by an
+   inline script in layout.tsx and updated instantly by the header toggle. */
+html[data-lang="en"] [data-lang-text="ta"],
+html[data-lang="ta"] [data-lang-text="en"] {
+  display: none !important;
+}
+
+/* Language-specific assets (e.g. the English vs Tamil invitation flyer):
+   only the one matching the active language is shown. */
+html[data-lang="en"] [data-lang-only="ta"],
+html[data-lang="ta"] [data-lang-only="en"] {
+  display: none !important;
+}
+
 body {
   background-color: #ffffff;
   color: #313e4f;
@@ -139,4 +154,11 @@ dialog::backdrop {
 
 .anchor-offset {
   scroll-margin-top: 5.5rem;
+}
+
+/* Tamil compounds and long technical strings can exceed narrow screens.
+   Break only when a word cannot otherwise fit. */
+main,
+footer {
+  overflow-wrap: anywhere;
 }

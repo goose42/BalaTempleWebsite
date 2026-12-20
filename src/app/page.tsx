@@ -1,42 +1,56 @@
 import Link from "next/link";
 import { DYANA_SLOGA, TEMPLE_INFO } from "@/data/temple";
 import { UPCOMING_EVENTS } from "@/data/events";
+import { UI } from "@/i18n/dictionary";
+import { LocalizedText } from "@/components/LocalizedText";
+import { LocalizedImage } from "@/components/LocalizedImage";
+import { DocumentTitle } from "@/components/DocumentTitle";
 
 export default function HomePage() {
   return (
     <div>
+      <DocumentTitle
+        title={{
+          en: TEMPLE_INFO.siteTitle,
+          ta: "திரிபுர சுந்தரி | ஸ்ரீ பாலாத்ரிபுரசுந்தரி ஆலயம் | மறைமலைநகர்",
+        }}
+        withSiteName={false}
+      />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-temple-navy-dark text-white">
-        <img
+        <LocalizedImage
           src="/images/home-hero.jpg"
-          alt="Sri BalaTripuraSundari Temple"
+          alt={TEMPLE_INFO.name}
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
         <div className="relative mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-24">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-temple-ice">
-            Welcome to
-          </p>
+          <LocalizedText
+            as="p"
+            value={UI.home.welcome}
+            className="text-sm font-medium uppercase tracking-[0.2em] text-temple-ice"
+          />
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
-            {TEMPLE_INFO.nameEn}
+            <LocalizedText value={TEMPLE_INFO.name} />
           </h1>
-          <p className="mt-3 text-xl font-medium text-temple-ice sm:text-2xl">
-            {TEMPLE_INFO.nameTa}
-          </p>
 
           {/* Temple Timings Card */}
           <div className="mx-auto mt-8 inline-block rounded-lg border border-white/25 bg-temple-navy-dark/75 px-6 py-4 backdrop-blur-sm">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-temple-ice">
-              Temple Timing
+              <LocalizedText value={UI.home.templeTiming} />
             </h2>
             <div className="mt-2 space-y-1 text-sm sm:text-base">
               <p>
-                <span className="font-semibold">{TEMPLE_INFO.timings.morningLabel}:</span>{" "}
-                {TEMPLE_INFO.timings.morning}
+                <span className="font-semibold">
+                  <LocalizedText value={TEMPLE_INFO.timings.morningLabel} />:
+                </span>{" "}
+                <LocalizedText value={TEMPLE_INFO.timings.morning} />
               </p>
               <p>
-                <span className="font-semibold">{TEMPLE_INFO.timings.eveningLabel}:</span>{" "}
-                {TEMPLE_INFO.timings.evening}
+                <span className="font-semibold">
+                  <LocalizedText value={TEMPLE_INFO.timings.eveningLabel} />:
+                </span>{" "}
+                <LocalizedText value={TEMPLE_INFO.timings.evening} />
               </p>
             </div>
           </div>
@@ -47,13 +61,13 @@ export default function HomePage() {
               href="#dyanasloga"
               className="rounded border border-white/40 bg-white/10 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/20"
             >
-              Dyana Sloga
+              <LocalizedText value={UI.home.dyanaSloga} />
             </a>
             <Link
               href="/newsroom/sri-balavin-avataram"
               className="rounded border border-white/40 bg-white/10 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/20"
             >
-              ஸ்ரீ பாலாவின் அவதாரம்
+              <LocalizedText value={UI.home.avatar} />
             </Link>
             <a
               href={TEMPLE_INFO.links.saikrithiEbook}
@@ -61,50 +75,64 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="rounded bg-temple-blue px-4 py-2 text-sm font-semibold text-white transition hover:bg-temple-blue-mid"
             >
-              Saikrithi Sangraha e-Book
+              <LocalizedText value={UI.home.ebook} />
             </a>
             <a
               href="#upcomingevents"
               className="rounded border border-white/40 bg-white/10 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/20"
             >
-              Upcoming Events
+              <LocalizedText value={UI.home.upcomingEvents} />
             </a>
           </div>
         </div>
       </section>
 
-      {/* Festival Invitation Flyers (Dasara 2025 EN & TA from live homepage) */}
+      {/* Festival Invitation Flyers */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="mb-6 text-center">
           <h2 className="text-2xl font-semibold text-temple-navy">
-            Dasara 2025 Invitation Flyers
+            <LocalizedText value={UI.home.dasaraTitle} />
           </h2>
-          <p className="mt-1 text-xs text-temple-muted">
-            Note: Flyer images are mirrored from the current live Wix site. Confirm updated
-            festival notices and official bank/UPI details in follow-up updates.
-          </p>
+          <LocalizedText
+            as="p"
+            value={UI.home.dasaraNote}
+            className="mx-auto mt-1 max-w-2xl text-xs text-temple-muted"
+          />
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          <figure className="overflow-hidden rounded-lg border border-temple-border bg-temple-ice-light shadow-sm">
-            <img
+        <div className="mx-auto max-w-lg">
+          {/* Show only the flyer for the active language — toggled by CSS. */}
+          <figure
+            data-lang-only="en"
+            className="overflow-hidden rounded-lg border border-temple-border bg-temple-ice-light shadow-sm"
+          >
+            <LocalizedImage
               src="/images/flyers/dasara-2025-en.jpg"
-              alt="Dasara 2025 Invitation Flyer (English)"
+              alt={{
+                en: "Dasara 2025 Invitation Flyer (English)",
+                ta: "தசரா 2025 அழைப்பிதழ் (ஆங்கிலம்)",
+              }}
               loading="lazy"
               className="w-full object-contain"
             />
             <figcaption className="px-4 py-2 text-center text-sm font-medium text-temple-navy">
-              Dasara 2025 Invitation (English)
+              <LocalizedText value={UI.home.flyerEn} />
             </figcaption>
           </figure>
-          <figure className="overflow-hidden rounded-lg border border-temple-border bg-temple-ice-light shadow-sm">
-            <img
+          <figure
+            data-lang-only="ta"
+            className="overflow-hidden rounded-lg border border-temple-border bg-temple-ice-light shadow-sm"
+          >
+            <LocalizedImage
               src="/images/flyers/dasara-2025-ta.jpg"
-              alt="தசரா 2025 ஆண்டு விழா அழைப்பிதழ் (தமிழ்)"
+              alt={{
+                en: "Dasara 2025 Invitation Flyer (Tamil)",
+                ta: "தசரா 2025 ஆண்டு விழா அழைப்பிதழ் (தமிழ்)",
+              }}
               loading="lazy"
               className="w-full object-contain"
             />
             <figcaption className="px-4 py-2 text-center text-sm font-medium text-temple-navy">
-              தசரா 2025 ஆண்டு விழா அழைப்பிதழ் (தமிழ்)
+              <LocalizedText value={UI.home.flyerTa} />
             </figcaption>
           </figure>
         </div>
@@ -117,55 +145,57 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <h2 className="text-center text-3xl font-semibold text-temple-navy">
-            Dyana Sloga
+            <LocalizedText value={UI.home.dyanaSloga} />
           </h2>
           <div className="mt-8 grid items-center gap-8 md:grid-cols-[260px_1fr]">
             <div className="mx-auto max-w-[260px] overflow-hidden rounded-lg border border-temple-border bg-white shadow-sm">
-              <img
+              <LocalizedImage
                 src="/images/deities/bala-tripurasundari.jpg"
-                alt="Sri Bala TripuraSundari"
+                alt={{
+                  en: "Sri Bala TripuraSundari",
+                  ta: "ஸ்ரீ பாலாத்ரிபுரசுந்தரி",
+                }}
                 loading="lazy"
                 className="w-full object-cover"
               />
             </div>
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-semibold text-temple-navy">
-                  {DYANA_SLOGA.titleEn}
-                </h3>
-                <div className="mt-2 space-y-1 text-base leading-relaxed text-temple-slate">
-                  {DYANA_SLOGA.linesEn.map((line) => (
-                    <p key={line}>{line}</p>
-                  ))}
-                </div>
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold text-temple-navy">
+                <LocalizedText value={DYANA_SLOGA.title} />
+              </h3>
+              <div className="space-y-1 text-base leading-relaxed text-temple-slate">
+                {DYANA_SLOGA.lines.map((line) => (
+                  <LocalizedText key={line.en} as="p" value={line} />
+                ))}
               </div>
-              <div className="border-t border-temple-border pt-5">
-                <h3 className="text-lg font-semibold text-temple-navy">
-                  {DYANA_SLOGA.titleTa}
-                </h3>
-                <div className="mt-2 space-y-1 text-base leading-relaxed text-temple-slate">
-                  {DYANA_SLOGA.linesTa.map((line) => (
-                    <p key={line}>{line}</p>
-                  ))}
-                </div>
-              </div>
+              <LocalizedText
+                as="p"
+                value={DYANA_SLOGA.meaning}
+                className="border-t border-temple-border pt-4 text-sm leading-relaxed text-temple-slate"
+              />
             </div>
           </div>
         </div>
       </section>
 
       {/* Upcoming Events Preview */}
-      <section id="upcomingevents" className="anchor-offset mx-auto max-w-4xl px-4 py-14 text-center sm:px-6">
-        <h2 className="text-3xl font-semibold text-temple-navy">Upcoming Events</h2>
-        <p className="mt-3 text-temple-muted">
-          Listed here are upcoming events at the temple. You can also view all recurring
-          poojas and scheduled events for the next few months by clicking the link below.
-        </p>
+      <section
+        id="upcomingevents"
+        className="anchor-offset mx-auto max-w-4xl px-4 py-14 text-center sm:px-6"
+      >
+        <h2 className="text-3xl font-semibold text-temple-navy">
+          <LocalizedText value={UI.home.upcomingEvents} />
+        </h2>
+        <LocalizedText
+          as="p"
+          value={UI.home.upcomingDescription}
+          className="mt-3 text-temple-muted"
+        />
 
         <div className="mt-8 rounded-lg border border-temple-border bg-temple-ice-light p-8">
           {UPCOMING_EVENTS.length === 0 ? (
             <p className="text-base font-medium text-temple-slate">
-              No events at the moment
+              <LocalizedText value={UI.home.noEvents} />
             </p>
           ) : (
             <ul className="space-y-3 text-left">
@@ -174,8 +204,14 @@ export default function HomePage() {
                   key={ev.slug}
                   className="rounded border border-temple-border bg-white p-4"
                 >
-                  <p className="font-semibold text-temple-navy">{ev.title}</p>
-                  <p className="text-sm text-temple-muted">{ev.description}</p>
+                  <p className="font-semibold text-temple-navy">
+                    <LocalizedText value={ev.title} />
+                  </p>
+                  <LocalizedText
+                    as="p"
+                    value={ev.description}
+                    className="text-sm text-temple-muted"
+                  />
                 </li>
               ))}
             </ul>
@@ -187,7 +223,7 @@ export default function HomePage() {
             href="/events"
             className="inline-block rounded bg-temple-navy px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-temple-navy-dark"
           >
-            See All Events
+            <LocalizedText value={UI.home.seeAllEvents} />
           </Link>
         </div>
       </section>

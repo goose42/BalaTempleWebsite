@@ -2,13 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { GalleryAlbum, GalleryMediaItem } from "@/data/gallery";
+import { UI } from "@/i18n/dictionary";
+import { pick } from "@/i18n/types";
 import { PendingBadge } from "./PendingBadge";
+import { useLanguage } from "./LanguageProvider";
 
 interface GalleryClientProps {
   albums: GalleryAlbum[];
 }
 
 export function GalleryClient({ albums }: GalleryClientProps) {
+  const { lang } = useLanguage();
   const [activeAlbumId, setActiveAlbumId] = useState<string>("all");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -69,7 +73,7 @@ export function GalleryClient({ albums }: GalleryClientProps) {
   return (
     <div>
       {/* Album filter tabs */}
-      <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Gallery albums">
+      <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label={pick(UI.gallery.albumsNav, lang)}>
         <button
           type="button"
           role="tab"
@@ -81,7 +85,7 @@ export function GalleryClient({ albums }: GalleryClientProps) {
               : "border-temple-border bg-white text-temple-navy hover:bg-temple-ice-light"
           }`}
         >
-          All Albums
+          {pick(UI.gallery.allAlbums, lang)}
         </button>
         {albums.map((album) => (
           <button
@@ -96,7 +100,7 @@ export function GalleryClient({ albums }: GalleryClientProps) {
                 : "border-temple-border bg-white text-temple-navy hover:bg-temple-ice-light"
             }`}
           >
-            {album.title}
+            {pick(album.title, lang)}
           </button>
         ))}
       </div>
@@ -106,7 +110,7 @@ export function GalleryClient({ albums }: GalleryClientProps) {
         {visibleAlbums.map((album) => (
           <section key={album.id} id={album.id} className="anchor-offset">
             <h2 className="mb-4 border-b border-temple-border pb-2 text-2xl font-semibold text-temple-navy">
-              {album.title}
+              {pick(album.title, lang)}
             </h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {album.items.map((item) => (
@@ -133,7 +137,7 @@ export function GalleryClient({ albums }: GalleryClientProps) {
                     >
                       <img
                         src={item.src}
-                        alt={item.alt}
+                        alt={pick(item.alt, lang)}
                         loading="lazy"
                         className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
@@ -155,9 +159,12 @@ export function GalleryClient({ albums }: GalleryClientProps) {
                     </button>
                   )}
                   <figcaption className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm text-temple-slate">
-                    <span className="font-medium">{item.title}</span>
+                    <span className="font-medium">{pick(item.title, lang)}</span>
                     {item.pendingAsset && (
-                      <PendingBadge label="<TO BE ADDED>" detail="Video file" />
+                      <PendingBadge
+                        label={UI.pending.label}
+                        detail={UI.gallery.videoFile}
+                      />
                     )}
                     {item.type === "youtube" && (
                       <span className="rounded bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">
@@ -194,11 +201,11 @@ export function GalleryClient({ albums }: GalleryClientProps) {
       >
         {selectedItem && (
           <div className="flex max-h-[92svh] flex-col">
-            <div className="flex items-center justify-between border-b border-white/15 px-4 py-3">
+            <div className="flex items-center justify-between gap-2 border-b border-white/15 px-4 py-3">
               <h1 id="lightbox-title" className="truncate text-base font-semibold text-white">
-                {selectedItem.title}
+                {pick(selectedItem.title, lang)}
               </h1>
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-2">
                 {flatItems.length > 1 && (
                   <>
                     <button
@@ -210,7 +217,7 @@ export function GalleryClient({ albums }: GalleryClientProps) {
                             : (prev - 1 + flatItems.length) % flatItems.length,
                         )
                       }
-                      aria-label="Previous item"
+                      aria-label={pick(UI.gallery.previous, lang)}
                       className="rounded border border-white/25 px-2.5 py-1 text-sm text-white hover:bg-white/15"
                     >
                       ←
@@ -222,7 +229,7 @@ export function GalleryClient({ albums }: GalleryClientProps) {
                           prev === null ? 0 : (prev + 1) % flatItems.length,
                         )
                       }
-                      aria-label="Next item"
+                      aria-label={pick(UI.gallery.next, lang)}
                       className="rounded border border-white/25 px-2.5 py-1 text-sm text-white hover:bg-white/15"
                     >
                       →
@@ -233,10 +240,10 @@ export function GalleryClient({ albums }: GalleryClientProps) {
                   type="button"
                   autoFocus
                   onClick={closeLightbox}
-                  aria-label="Close lightbox"
+                  aria-label={pick(UI.gallery.closeLightbox, lang)}
                   className="rounded border border-white/25 px-3 py-1 text-sm font-medium text-white hover:bg-white/15"
                 >
-                  Close
+                  {pick(UI.gallery.close, lang)}
                 </button>
               </div>
             </div>
@@ -247,7 +254,7 @@ export function GalleryClient({ albums }: GalleryClientProps) {
                   <div className="aspect-video w-full">
                     <iframe
                       src={selectedItem.youtubeEmbedUrl}
-                      title={selectedItem.title}
+                      title={pick(selectedItem.title, lang)}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
                       className="h-full w-full rounded"
@@ -261,7 +268,7 @@ export function GalleryClient({ albums }: GalleryClientProps) {
                         rel="noopener noreferrer"
                         className="underline hover:text-white"
                       >
-                        Open on YouTube
+                        {pick(UI.gallery.openYoutube, lang)}
                       </a>
                     </p>
                   )}
@@ -270,19 +277,19 @@ export function GalleryClient({ albums }: GalleryClientProps) {
                 <div className="flex flex-col items-center gap-4 text-center">
                   <img
                     src={selectedItem.src}
-                    alt={selectedItem.alt}
+                    alt={pick(selectedItem.alt, lang)}
                     className="max-h-[60svh] w-auto rounded object-contain"
                   />
                   <PendingBadge
-                    label="<TO BE ADDED>"
-                    detail="Export original MP4 video from Wix Media Manager"
+                    label={UI.pending.label}
+                    detail={UI.gallery.pendingVideo}
                     className="border-amber-300 bg-amber-950/80 text-amber-100"
                   />
                 </div>
               ) : (
                 <img
                   src={selectedItem.src}
-                  alt={selectedItem.alt}
+                  alt={pick(selectedItem.alt, lang)}
                   className="max-h-[78svh] w-auto rounded object-contain"
                 />
               )}

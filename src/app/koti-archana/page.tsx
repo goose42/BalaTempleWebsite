@@ -4,6 +4,11 @@ import {
   KOTI_ARCHANA_DOCUMENTS,
 } from "@/data/koti-archana";
 import { PendingBadge } from "@/components/PendingBadge";
+import { LocalizedText } from "@/components/LocalizedText";
+import { LocalizedImage } from "@/components/LocalizedImage";
+import { LocalizedNav } from "@/components/LocalizedNav";
+import { DocumentTitle } from "@/components/DocumentTitle";
+import { UI } from "@/i18n/dictionary";
 
 export const metadata: Metadata = {
   title: "Koti Archana",
@@ -14,12 +19,13 @@ export const metadata: Metadata = {
 export default function KotiArchanaPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <DocumentTitle title={UI.nav.kotiArchana} />
       <header className="border-b border-temple-border pb-6 text-center">
         <h1 className="text-3xl font-bold text-temple-navy sm:text-4xl">
-          Sri Bala TripuraSundari Koti Archana
+          <LocalizedText value={UI.kotiArchana.title} />
         </h1>
-        <nav
-          aria-label="Koti Archana sections"
+        <LocalizedNav
+          label={UI.kotiArchana.sectionsNav}
           className="mt-5 flex flex-wrap justify-center gap-3"
         >
           {KOTI_ARCHANA_DOCUMENTS.map((doc) => (
@@ -28,17 +34,17 @@ export default function KotiArchanaPage() {
               href={`#${doc.id}`}
               className="rounded-full border border-temple-border bg-temple-ice-light px-4 py-1.5 text-sm font-medium text-temple-navy hover:bg-temple-ice"
             >
-              {doc.anchorLabel}
+              <LocalizedText value={doc.anchorLabel} />
             </a>
           ))}
-        </nav>
+        </LocalizedNav>
       </header>
 
-      {/* Banner image from live Koti Archana page */}
+      {/* Banner image */}
       <div className="mt-8 overflow-hidden rounded-lg border border-temple-border bg-temple-ice-light shadow-sm">
-        <img
+        <LocalizedImage
           src="/images/koti-archana-banner.jpg"
-          alt="Sri Bala TripuraSundari Koti Archana"
+          alt={UI.kotiArchana.bannerAlt}
           className="max-h-96 w-full object-cover"
         />
       </div>
@@ -48,16 +54,17 @@ export default function KotiArchanaPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-xl font-semibold text-temple-navy">
-              {KOTI_ARCHANA_AUDIO.title}
+              <LocalizedText value={KOTI_ARCHANA_AUDIO.title} />
             </h2>
             <p className="text-sm text-temple-muted">
-              Duration: {KOTI_ARCHANA_AUDIO.duration}
+              <LocalizedText value={UI.kotiArchana.duration} />:{" "}
+              {KOTI_ARCHANA_AUDIO.duration}
             </p>
           </div>
           {!KOTI_ARCHANA_AUDIO.audioPath && (
             <PendingBadge
-              label="<TO BE ADDED>"
-              detail="Export MP3 recording from Wix"
+              label={UI.pending.label}
+              detail={UI.kotiArchana.pendingAudio}
             />
           )}
         </div>
@@ -70,18 +77,13 @@ export default function KotiArchanaPage() {
               src={KOTI_ARCHANA_AUDIO.audioPath}
               className="w-full"
             >
-              Your browser does not support the audio element.
+              <LocalizedText value={UI.kotiArchana.audioUnsupported} />
             </audio>
           </div>
         ) : (
-          <div className="mt-4 rounded border border-dashed border-temple-border bg-white px-4 py-5 text-sm text-temple-muted">
-            Audio player placeholder — once the MP3 file is exported from Wix (or
-            hosted on Cloudflare R2 / object storage), set{" "}
-            <code className="rounded bg-temple-ice-light px-1.5 py-0.5 text-xs text-temple-navy">
-              audioPath
-            </code>{" "}
-            in <code className="rounded bg-temple-ice-light px-1.5 py-0.5 text-xs text-temple-navy">src/data/koti-archana.ts</code>.
-          </div>
+          <p className="mt-4 rounded border border-dashed border-temple-border bg-white px-4 py-5 text-sm text-temple-muted">
+            <LocalizedText value={UI.kotiArchana.audioPlaceholder} />
+          </p>
         )}
       </section>
 
@@ -96,9 +98,11 @@ export default function KotiArchanaPage() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-temple-border pb-3">
               <div>
                 <h2 className="text-2xl font-semibold text-temple-navy">
-                  {doc.title}
+                  <LocalizedText value={doc.title} />
                 </h2>
-                <p className="text-sm text-temple-muted">{doc.language}</p>
+                <div className="text-sm text-temple-muted">
+                  <LocalizedText value={doc.language} />
+                </div>
               </div>
               {doc.pdfPath ? (
                 <a
@@ -106,12 +110,12 @@ export default function KotiArchanaPage() {
                   download
                   className="rounded bg-temple-navy px-4 py-2 text-sm font-semibold text-white hover:bg-temple-navy-dark"
                 >
-                  Download PDF
+                  <LocalizedText value={UI.kotiArchana.downloadPdf} />
                 </a>
               ) : (
                 <PendingBadge
-                  label="<TO BE ADDED>"
-                  detail="PDF unavailable on legacy Wix viewer"
+                  label={UI.pending.label}
+                  detail={UI.kotiArchana.pendingPdf}
                 />
               )}
             </div>
@@ -120,25 +124,14 @@ export default function KotiArchanaPage() {
               <div className="mt-4">
                 <iframe
                   src={doc.pdfPath}
-                  title={doc.title}
+                  title={doc.title.en}
                   className="h-[640px] w-full rounded border border-temple-border"
                 />
               </div>
             ) : (
-              <div className="mt-4 rounded border border-dashed border-temple-border bg-temple-ice-light p-6 text-sm text-temple-slate">
-                <p>
-                  The original Wix <strong>PDF File Viewer</strong> widget is now
-                  deprecated/unavailable on the live site. Place the recovered{" "}
-                  <strong>{doc.language}</strong> Namavali PDF under{" "}
-                  <code className="rounded bg-white px-1.5 py-0.5 text-xs text-temple-navy">
-                    public/pdf/
-                  </code>{" "}
-                  and update{" "}
-                  <code className="rounded bg-white px-1.5 py-0.5 text-xs text-temple-navy">
-                    src/data/koti-archana.ts
-                  </code>.
-                </p>
-              </div>
+              <p className="mt-4 rounded border border-dashed border-temple-border bg-temple-ice-light p-6 text-sm text-temple-slate">
+                <LocalizedText value={UI.kotiArchana.pdfPlaceholder} />
+              </p>
             )}
           </section>
         ))}

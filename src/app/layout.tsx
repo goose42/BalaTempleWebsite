@@ -3,6 +3,9 @@ import { Nunito_Sans, Noto_Sans_Tamil } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { LanguageProvider } from "@/components/LanguageProvider";
+import { LocalizedText } from "@/components/LocalizedText";
+import { UI } from "@/i18n/dictionary";
 import { TEMPLE_INFO } from "@/data/temple";
 
 const latinFont = Nunito_Sans({
@@ -42,19 +45,33 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${latinFont.variable} ${tamilFont.variable}`}>
+    <html
+      lang="en"
+      data-lang="en"
+      suppressHydrationWarning
+      className={`${latinFont.variable} ${tamilFont.variable}`}
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var l=localStorage.getItem("balatemple-lang");if(l!=="ta"&&l!=="en"){l="en";}document.documentElement.dataset.lang=l;document.documentElement.lang=l;}catch(e){document.documentElement.dataset.lang="en";document.documentElement.lang="en";}})();`,
+          }}
+        />
+      </head>
       <body className="flex min-h-screen flex-col bg-white text-temple-slate antialiased">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-temple-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
-          Skip to Main Content
+          <LocalizedText value={UI.skipToContent} />
         </a>
-        <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <LanguageProvider>
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { GALLERY_ALBUMS } from "@/data/gallery";
 import { GalleryClient } from "@/components/GalleryClient";
+import { LocalizedText } from "@/components/LocalizedText";
+import { DocumentTitle } from "@/components/DocumentTitle";
+import { UI } from "@/i18n/dictionary";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -11,13 +14,16 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <DocumentTitle title={UI.nav.gallery} />
       <header className="mb-8 border-b border-temple-border pb-6 text-center">
         <h1 className="text-3xl font-bold text-temple-navy sm:text-4xl">
-          Gallery
+          <LocalizedText value={UI.gallery.title} />
         </h1>
-        <p className="mt-2 text-sm text-temple-muted">
-          Festival alankarams, anniversary celebrations, and file photos from the temple.
-        </p>
+        <LocalizedText
+          as="p"
+          value={UI.gallery.description}
+          className="mt-2 text-sm text-temple-muted"
+        />
       </header>
       <GalleryClient albums={GALLERY_ALBUMS} />
     </div>
