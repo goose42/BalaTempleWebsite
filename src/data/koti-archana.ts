@@ -14,7 +14,9 @@ export const KOTI_ARCHANA_AUDIO = {
     ta: "ஸ்ரீ பால சகஸ்ரநாமாவளி – கே.எம்.எஸ்.",
   } satisfies Localized,
   duration: "30:24",
-  audioPath: null as string | null, // Export MP3 from Wix -> /audio/sri-bala-sahasranamavali-kms.mp3 (or CDN/R2)
+  // Host the MP3 on Cloudflare R2 (public bucket/object) and paste the public URL here.
+  // Kept out of git because the file is ~42 MB.
+  audioPath: null as string | null,
 };
 
 export const KOTI_ARCHANA_DOCUMENTS: NamavaliDocument[] = [
@@ -26,7 +28,7 @@ export const KOTI_ARCHANA_DOCUMENTS: NamavaliDocument[] = [
     },
     title: { en: "Namavali", ta: "நாமாவளி" },
     language: { en: "Tamil / Sanskrit", ta: "தமிழ் / சமஸ்கிருதம்" },
-    pdfPath: null, // Place exported file at /pdf/koti-archana-namavali.pdf
+    pdfPath: null, // Tamil/Sanskrit PDF not yet exported
   },
   {
     id: "telugunamavali",
@@ -36,7 +38,7 @@ export const KOTI_ARCHANA_DOCUMENTS: NamavaliDocument[] = [
     },
     title: { en: "Telugu Namavali", ta: "தெலுங்கு நாமாவளி" },
     language: { en: "Telugu", ta: "தெலுங்கு" },
-    pdfPath: null, // Place exported file at /pdf/koti-archana-telugu.pdf
+    pdfPath: "/pdf/koti-archana-telugu.pdf",
   },
   {
     id: "kannadanamavali",
@@ -46,7 +48,7 @@ export const KOTI_ARCHANA_DOCUMENTS: NamavaliDocument[] = [
     },
     title: { en: "Kannada Namavali", ta: "கன்னட நாமாவளி" },
     language: { en: "Kannada", ta: "கன்னடம்" },
-    pdfPath: null, // Place exported file at /pdf/koti-archana-kannada.pdf
+    pdfPath: "/pdf/koti-archana-kannada.pdf",
   },
   {
     id: "malayalamnamavali",
@@ -56,6 +58,6 @@ export const KOTI_ARCHANA_DOCUMENTS: NamavaliDocument[] = [
     },
     title: { en: "Malayalam Namavali", ta: "மலையாள நாமாவளி" },
     language: { en: "Malayalam", ta: "மலையாளம்" },
-    pdfPath: null, // Place exported file at /pdf/koti-archana-malayalam.pdf
+    pdfPath: "/pdf/koti-archana-malayalam.pdf",
   },
 ];

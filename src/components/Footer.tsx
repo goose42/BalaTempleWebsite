@@ -2,7 +2,6 @@ import Link from "next/link";
 import { TEMPLE_INFO } from "@/data/temple";
 import { UI } from "@/i18n/dictionary";
 import { LocalizedText } from "./LocalizedText";
-import { PendingBadge } from "./PendingBadge";
 
 export function Footer() {
   return (
@@ -18,16 +17,9 @@ export function Footer() {
               <LocalizedText value={TEMPLE_INFO.name} />
             </h2>
             <address className="mt-3 space-y-0.5 text-sm not-italic leading-relaxed text-temple-ice/90">
-              {TEMPLE_INFO.address.slice(0, 3).map((line) => (
+              {TEMPLE_INFO.address.map((line) => (
                 <LocalizedText key={line.en} as="p" value={line} />
               ))}
-              <p>
-                <LocalizedText value={TEMPLE_INFO.address[3]} />{" "}
-                <PendingBadge
-                  label={UI.pending.label}
-                  className="border-amber-300/70 bg-amber-950/60 text-amber-200"
-                />
-              </p>
             </address>
             <p className="mt-3 text-sm">
               <LocalizedText value={UI.footer.phone} />:{" "}
@@ -59,38 +51,42 @@ export function Footer() {
             <h2 className="text-lg font-semibold text-white">
               <LocalizedText value={UI.footer.contributions} />
             </h2>
-            <div className="mt-3 rounded-lg border border-dashed border-amber-300/50 bg-white/5 p-4 text-sm leading-relaxed text-temple-ice/90">
+            <div className="mt-3 rounded-lg border border-temple-border/60 bg-white/5 p-4 text-sm leading-relaxed text-temple-ice/90">
               <p className="font-medium text-white">
                 <LocalizedText value={UI.footer.bankTransfer} />
               </p>
               <div className="mt-2 space-y-1.5 text-xs">
                 <p>
                   <LocalizedText value={UI.footer.accountName} />:{" "}
-                  <PendingBadge
-                    label={UI.pending.label}
-                    className="border-amber-300/70 bg-amber-950/60 text-amber-200"
-                  />
+                  <span className="text-white">
+                    <LocalizedText value={TEMPLE_INFO.donations.accountName} />
+                  </span>
                 </p>
                 <p>
                   <LocalizedText value={UI.footer.bankBranch} />:{" "}
-                  <PendingBadge
-                    label={UI.pending.label}
-                    className="border-amber-300/70 bg-amber-950/60 text-amber-200"
-                  />
+                  <span className="text-white">
+                    <LocalizedText value={TEMPLE_INFO.donations.bankName} />,{" "}
+                    <LocalizedText value={TEMPLE_INFO.donations.branch} />
+                  </span>
                 </p>
                 <p>
                   <LocalizedText value={UI.footer.ifscAccount} />:{" "}
-                  <PendingBadge
-                    label={UI.pending.label}
-                    className="border-amber-300/70 bg-amber-950/60 text-amber-200"
-                  />
+                  <span className="break-all font-mono text-white">
+                    {TEMPLE_INFO.donations.ifsc} /{" "}
+                    {TEMPLE_INFO.donations.accountNumber}
+                  </span>
                 </p>
                 <p>
-                  <LocalizedText value={UI.footer.upi} />:{" "}
-                  <PendingBadge
-                    label={UI.pending.label}
-                    className="border-amber-300/70 bg-amber-950/60 text-amber-200"
-                  />
+                  <LocalizedText value={UI.footer.googlePayPaytm} />:{" "}
+                  <span className="font-mono text-white">
+                    {TEMPLE_INFO.donations.googlePay}
+                  </span>
+                </p>
+                <p>
+                  <LocalizedText value={UI.footer.upiId} />:{" "}
+                  <span className="break-all font-mono text-white">
+                    {TEMPLE_INFO.donations.upiId}
+                  </span>
                 </p>
               </div>
             </div>
