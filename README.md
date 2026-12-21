@@ -55,9 +55,9 @@ PLAYWRIGHT_BASE_URL=https://bala-temple-website-2im5.onrender.com npm run test:e
 
 Search the codebase for `<TO BE ADDED>` to locate everything intentionally left blank pending follow-up details or Wix exports:
 
-- **Address / PIN code & email** (`src/data/temple.ts`, `src/components/Footer.tsx`, `src/app/contact-us/page.tsx`) — confirm `603209` vs `603204` and contact email.
-- **Donation / bank / UPI / QR details** (`src/data/temple.ts`, `src/components/Footer.tsx`, `src/app/contact-us/page.tsx`) — confirm official Trust vs. individual account details.
-- **5 Koti Archana PDFs & 30:24 MP3 recording** (`src/data/koti-archana.ts`) — legacy Wix PDF viewer is deprecated; export original files from Wix and place in `public/pdf/` and `public/audio/` (or external CDN/Cloudflare R2).
+- **Email address** (`src/data/temple.ts`, `src/app/contact-us/page.tsx`) — no contact email was listed on the live Wix site; add when available.
+- **Tamil/Sanskrit Koti Archana Namavali PDF** (`src/data/koti-archana.ts`) — Telugu, Kannada, and Malayalam PDFs are in `public/pdf/`; the Tamil/Sanskrit Namavali PDF is still missing.
+- **Koti Archana MP3 (30:24)** (`src/data/koti-archana.ts`) — host `Sri Bala Sahasranamavali by KMS.mp3` on Cloudflare R2 (or another public URL) and set `KOTI_ARCHANA_AUDIO.audioPath`; intentionally not stored in git because the file is ~42 MB.
 - **3 Gallery MP4 videos** (`src/data/gallery.ts`) — poster images are already mirrored locally; export original MP4 files from Wix Media Manager when ready.
 - **Covid Etiquettes section** (`src/app/contact-us/page.tsx`) — confirm whether to populate or remove.
 

@@ -59,13 +59,9 @@ export default function ContactUsPage() {
             </h2>
 
             <address className="mt-4 space-y-0.5 text-sm not-italic leading-relaxed text-temple-slate">
-              {TEMPLE_INFO.address.slice(0, 3).map((line) => (
+              {TEMPLE_INFO.address.map((line) => (
                 <LocalizedText key={line.en} as="p" value={line} />
               ))}
-              <p>
-                <LocalizedText value={TEMPLE_INFO.address[3]} />{" "}
-                <PendingBadge label={UI.pending.label} />
-              </p>
             </address>
 
             <div className="mt-4 space-y-1.5 text-sm text-temple-slate">
@@ -127,7 +123,7 @@ export default function ContactUsPage() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-dashed border-amber-500/70 bg-amber-50/60 p-6">
+          <div className="rounded-lg border border-temple-border bg-temple-ice-light p-6">
             <h2 className="text-lg font-semibold text-temple-navy">
               <LocalizedText value={UI.contact.contributions} />
             </h2>
@@ -137,44 +133,66 @@ export default function ContactUsPage() {
               className="mt-1 text-xs text-temple-muted"
             />
             <dl className="mt-4 space-y-2 text-sm text-temple-slate">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <dt className="font-medium">
                   <LocalizedText value={UI.contact.accountName} />
                 </dt>
-                <dd>
-                  <PendingBadge label={UI.pending.label} />
+                <dd className="text-right">
+                  <LocalizedText value={TEMPLE_INFO.donations.accountName} />
                 </dd>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <dt className="font-medium">
                   <LocalizedText value={UI.contact.bankBranch} />
                 </dt>
-                <dd>
-                  <PendingBadge label={UI.pending.label} />
+                <dd className="text-right">
+                  <LocalizedText value={TEMPLE_INFO.donations.bankName} />,{" "}
+                  <LocalizedText value={TEMPLE_INFO.donations.branch} />
                 </dd>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <dt className="font-medium">
+                  <LocalizedText value={UI.contact.accountType} />
+                </dt>
+                <dd className="text-right">
+                  <LocalizedText value={TEMPLE_INFO.donations.accountType} />
+                </dd>
+              </div>
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <dt className="font-medium">
                   <LocalizedText value={UI.contact.ifsc} />
                 </dt>
-                <dd>
-                  <PendingBadge label={UI.pending.label} />
+                <dd className="text-right font-mono">
+                  {TEMPLE_INFO.donations.ifsc}
                 </dd>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <dt className="font-medium">
                   <LocalizedText value={UI.contact.accountNumber} />
                 </dt>
-                <dd>
-                  <PendingBadge label={UI.pending.label} />
+                <dd className="break-all text-right font-mono">
+                  {TEMPLE_INFO.donations.accountNumber}
                 </dd>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <dt className="font-medium">
+                  <LocalizedText value={UI.contact.googlePayPaytm} />
+                </dt>
+                <dd className="text-right font-mono">
+                  <a
+                    href={`tel:+91${TEMPLE_INFO.donations.googlePay}`}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {TEMPLE_INFO.donations.googlePay}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <dt className="font-medium">
                   <LocalizedText value={UI.contact.upi} />
                 </dt>
-                <dd>
-                  <PendingBadge label={UI.pending.label} />
+                <dd className="break-all text-right font-mono">
+                  {TEMPLE_INFO.donations.upiId}
                 </dd>
               </div>
             </dl>
