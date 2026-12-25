@@ -14,9 +14,9 @@ export const KOTI_ARCHANA_AUDIO = {
     ta: "ஸ்ரீ பால சகஸ்ரநாமாவளி – கே.எம்.எஸ்.",
   } satisfies Localized,
   duration: "30:24",
-  // Host the MP3 on Cloudflare R2 (public bucket/object) and paste the public URL here.
-  // Kept out of git because the file is ~42 MB.
-  audioPath: null as string | null,
+  // Hosted as a GitHub Release asset (media-v1) so the ~42 MB MP3 stays out of git.
+  audioPath:
+    "https://github.com/goose42/BalaTempleWebsite/releases/download/media-v1/sri-bala-sahasranamavali-kms.mp3",
 };
 
 export const KOTI_ARCHANA_DOCUMENTS: NamavaliDocument[] = [
