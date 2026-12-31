@@ -33,3 +33,7 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# local source exports (not deployed site assets)
+/media/
+/design/
