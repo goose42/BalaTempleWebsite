@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Temple notice direction, desktop</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700;800&amp;family=Noto+Sans+Tamil:wght@400;700;800&amp;family=Noto+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#14215A}a:hover{color:#B3001B}
+</style>
+</helmet>
+<div style="width: 1280px; height: 920px; box-sizing: border-box; background: #FFFDF5; font-family: 'Noto Sans', 'Noto Sans Tamil', sans-serif; color: #14215A; display: flex; flex-direction: column">
+  <div style="background: #FFF04A; color: #B3001B; text-align: center; font-size: 17px; font-weight: 700; padding: 8px 0; border-bottom: 2px solid #1A1A1A">{{t.invocation}}</div>
+  <header style="padding: 18px 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <div data-picture-slot="" style="width: 84px; height: 84px; border-radius: 50%; background: #F2E3C4; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5A4A20">Logo</div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <div style="font-size: 26px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.2">{{t.name}}</div>
+        <div style="font-size: 18px">{{t.place}}</div>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 4px; font-size: 20px" role="group" aria-label="Language">
+        <button onClick="{{setEn}}" aria-pressed="{{isEn}}" style="{{enStyle}}">English</button>
+        <span aria-hidden="true">|</span>
+        <button onClick="{{setTa}}" aria-pressed="{{isTa}}" style="{{taStyle}}">தமிழ்</button>
+      </div>
+      <a href="tel:+919449852102" style="font-size: 19px; font-weight: 700">{{t.phone}}: +91 94498 52102</a>
+    </div>
+  </header>
+  <nav style="margin: 0 56px; border-top: 4px double #1A1A1A; border-bottom: 4px double #1A1A1A; height: 54px; display: flex; align-items: center; gap: 40px; font-size: 19px; font-weight: 700">
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+      <a href="#" style="text-decoration: none; padding: 12px 0">{{n.label}}</a>
+    </sc-for>
+  </nav>
+  <main style="padding: 36px 56px; display: grid; grid-template-columns: 360px minmax(0, 1fr) 250px; gap: 40px; align-items: start">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+      <div data-picture-slot="" style="width: 360px; height: 540px; background: #EFE4CF; border: 1px solid #1A1A1A; outline: 6px solid #FFFFFF; outline-offset: -8px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #5A4A20">Hand-painted Bala (home-hero.jpg)</div>
+      <figcaption style="font-size: 17px; text-align: center">{{t.deity}}</figcaption>
+    </figure>
+    <div style="display: flex; flex-direction: column; gap: 28px">
+      <section style="background: #FFF04A; border: 2px solid #1A1A1A; padding: 20px 24px">
+        <h2 style="margin: 0 0 12px; font-size: 22px; font-weight: 800; color: #B3001B; text-transform: uppercase">{{t.timings}}</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 22px; color: #14215A">
+          <tr><td style="border: 1px solid #1A1A1A; padding: 10px 12px; font-weight: 700">{{t.morning}}</td><td style="border: 1px solid #1A1A1A; padding: 10px 12px">{{t.mt}}</td></tr>
+          <tr><td style="border: 1px solid #1A1A1A; padding: 10px 12px; font-weight: 700">{{t.evening}}</td><td style="border: 1px solid #1A1A1A; padding: 10px 12px">{{t.et}}</td></tr>
+        </table>
+      </section>
+      <section style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 800; color: #B3001B; text-transform: uppercase">{{t.sloka}}</h2>
+        <p style="margin: 0; font-family: 'Noto Serif', serif; font-style: italic; font-size: 20px; line-height: 1.7; white-space: pre-line; color: #1A1A1A">Aruna Grana Jalai Ranjitha savakasa
+Vithurutha Japa Padiga Pusthakabeethi Hastha
+Ithara Karavaratya Pulla kalhaara Samsthaa
+Nivasathu Hruthi Balaa Nithya Kalyanaa Seela!!</p>
+        <a href="#" style="font-size: 19px; font-weight: 700">{{t.meaning}}</a>
+      </section>
+    </div>
+    <aside style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #B3001B; text-transform: uppercase">{{t.notice}}</h2>
+      <div data-picture-slot="" style="width: 250px; height: 334px; background: #FFF04A; border: 1px solid #1A1A1A; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #5A4A20">Dasara flyer</div>
+      <a href="#" style="font-size: 19px; font-weight: 700">{{t.flyer}}</a>
+      <a href="#" style="font-size: 19px; font-weight: 700">{{t.ebook}}</a>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":920}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: 'en' }; }
+  renderVals() {
+    const T = {
+      en: { invocation: '|| Sri Balayai Namaha ||', name: 'ARULMIGU SRI BALATRIPURASUNDARI TEMPLE', place: 'Sattamangalam, Maraimalai Nagar', phone: 'Phone', deity: 'Sri Bala Tripurasundari', timings: 'Temple timings', morning: 'Morning', evening: 'Evening', mt: '8:30 AM – 11:30 AM', et: '5:30 PM – 8:00 PM', sloka: 'Dhyana Sloka', meaning: 'Read the meaning →', notice: 'Latest notice', flyer: 'Dasara 2025 invitation', ebook: 'Saikrithi Sangraha e-book', nav: ['Home', 'About Temple', 'Koti Archana', 'Events', 'Gallery', 'Contact'] },
+      ta: { invocation: '|| ஸ்ரீ பாலாயை நம: ||', name: 'அருள்மிகு ஸ்ரீ பாலாத்ரிபுரஸுந்தரி ஆலயம்', place: 'சட்டமங்கலம், மறைமலை நகர்', phone: 'தொலைபேசி', deity: 'ஸ்ரீ பாலாத்ரிபுரஸுந்தரி', timings: 'தரிசன நேரம்', morning: 'காலை', evening: 'மாலை', mt: '8:30 – 11:30', et: '5:30 – 8:00', sloka: 'தியான ஸ்லோகம்', meaning: 'பொருள் படிக்க →', notice: 'அறிவிப்பு', flyer: 'தசரா 2025 அழைப்பிதழ்', ebook: 'Saikrithi Sangraha மின்னூல்', nav: ['முகப்பு', 'ஆலயம் பற்றி', 'கோடி அர்ச்சனை', 'நிகழ்ச்சிகள்', 'புகைப்படங்கள்', 'தொடர்புக்கு'] }
+    };
+    const lang = this.state.lang;
+    const t = T[lang];
+    const base = 'min-height: 48px; padding: 0 10px; background: transparent; border: none; font-family: inherit; font-size: 21px; cursor: pointer; color: #14215A;';
+    const on = base + ' font-weight: 800; text-decoration: underline; text-decoration-color: #B3001B; text-decoration-thickness: 3px; text-underline-offset: 6px;';
+    const off = base + ' font-weight: 400;';
+    return {
+      t, nav: t.nav.map((label) => ({ label })),
+      isEn: lang === 'en', isTa: lang === 'ta',
+      enStyle: lang === 'en' ? on : off, taStyle: lang === 'ta' ? on : off,
+      setEn: () => this.setState({ lang: 'en' }), setTa: () => this.setState({ lang: 'ta' })
+    };
+  }
+}
+</script>
+</body>
+</html>

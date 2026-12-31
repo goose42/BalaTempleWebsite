@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple mode direction</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&amp;family=Noto+Sans+Tamil:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1A1A1A}a:hover{color:#8F3900}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #FFFFFF; font-family: 'Noto Sans', 'Noto Sans Tamil', sans-serif; color: #1A1A1A; display: flex; flex-direction: column">
+  <header style="height: 104px; box-sizing: border-box; padding: 0 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 8px solid #B34700">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 26px; font-weight: 800; line-height: 1.25">{{t.name}}</div>
+      <div style="font-size: 18px; color: #4A4A4A">{{t.place}}</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px">
+      <div style="display: flex; gap: 8px" role="group" aria-label="Text size">
+        <button onClick="{{setSmall}}" aria-pressed="{{isSmall}}" aria-label="Normal text" style="{{smallStyle}}">A</button>
+        <button onClick="{{setBig}}" aria-pressed="{{isBig}}" aria-label="Larger text" style="{{bigStyle}}">A+</button>
+      </div>
+      <div style="display: flex; gap: 8px" role="group" aria-label="Language">
+        <button onClick="{{setEn}}" aria-pressed="{{isEn}}" style="{{enStyle}}">English</button>
+        <button onClick="{{setTa}}" aria-pressed="{{isTa}}" style="{{taStyle}}">தமிழ்</button>
+      </div>
+    </div>
+  </header>
+  <main style="flex: 1; padding: 36px 56px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 52px; align-items: start">
+    <div data-picture-slot="" style="width: 320px; height: 420px; border-radius: 160px 160px 16px 16px; background: #FCEBDD; display: flex; align-items: center; justify-content: center; color: #8F3900; font-size: 18px">Deity photo</div>
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <h1 style="margin: 0; font-size: 40px; line-height: 1.2; font-weight: 800">{{t.welcome}}</h1>
+      <div style="background: #FFF4EA; border: 2px solid #B34700; border-radius: 16px; padding: 18px 24px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: {{fsLabel}}; font-weight: 700; color: #8F3900">● {{t.timings}}</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <span style="font-size: {{fsBig}}; font-weight: 700">{{t.morning}} {{t.mt}}</span>
+          <span style="font-size: {{fsBig}}; font-weight: 700">{{t.evening}} {{t.et}}</span>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+        <sc-for list="{{tiles}}" as="tile" hint-placeholder-count="6">
+          <a href="{{tile.href}}" style="height: 164px; box-sizing: border-box; border: 2px solid #D9D2CC; border-radius: 16px; padding: 18px; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; background: {{tile.bg}}; color: {{tile.fg}}">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tile.icon}}"></path></svg>
+            <span style="font-size: {{fsLabel}}; font-weight: 700; line-height: 1.25">{{tile.label}}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: 'en', big: false }; }
+  renderVals() {
+    const T = {
+      en: { name: 'Sri BalaTripuraSundari Temple', place: 'Sattamangalam, Maraimalai Nagar', welcome: 'Welcome. What would you like to do?', timings: 'Open today', morning: 'Morning', evening: 'Evening', mt: '8:30–11:30 AM', et: '5:30–8:00 PM', tiles: ['Call the temple', 'Directions', 'Events & festivals', 'Dhyana Sloka', 'Koti Archana', 'Donate'] },
+      ta: { name: 'ஸ்ரீ பாலாத்ரிபுரஸுந்தரி ஆலயம்', place: 'சட்டமங்கலம், மறைமலை நகர்', welcome: 'வருக. உங்களுக்கு என்ன வேண்டும்?', timings: 'இன்று திறந்திருக்கும்', morning: 'காலை', evening: 'மாலை', mt: '8:30–11:30', et: '5:30–8:00', tiles: ['ஆலயத்தை அழைக்க', 'வழி', 'விழாக்கள்', 'தியான ஸ்லோகம்', 'கோடி அர்ச்சனை', 'நன்கொடை'] }
+    };
+    const icons = [
+      'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
+      'M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12zM12 6.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5',
+      'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+      'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11',
+      'M12 3c3 4 3 7 0 10-3-3-3-6 0-10zM5 15h14l-2 5H7z',
+      'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z'
+    ];
+    const lang = this.state.lang;
+    const big = this.state.big;
+    const t = T[lang];
+    const base = 'min-height: 56px; padding: 0 20px; border-radius: 12px; font-size: 20px; font-family: inherit; font-weight: 800; cursor: pointer; border: 2px solid #B34700;';
+    const on = base + ' background: #B34700; color: #FFFFFF;';
+    const off = base + ' background: #FFFFFF; color: #8F3900;';
+    const sbase = 'min-height: 56px; min-width: 56px; border-radius: 12px; font-size: 20px; font-family: inherit; font-weight: 800; cursor: pointer; border: 2px solid #4A4A4A;';
+    const son = sbase + ' background: #2B2B2B; color: #FFFFFF;';
+    const soff = sbase + ' background: #FFFFFF; color: #2B2B2B;';
+    return {
+      t,
+      tiles: t.tiles.map((label, i) => ({ label, icon: icons[i], href: i === 0 ? 'tel:+919449852102' : '#', bg: i === 0 ? '#B34700' : '#FFFFFF', fg: i === 0 ? '#FFFFFF' : '#1A1A1A' })),
+      fsLabel: big ? '24px' : '21px', fsBig: big ? '30px' : '26px',
+      isEn: lang === 'en', isTa: lang === 'ta', isSmall: !big, isBig: big,
+      enStyle: lang === 'en' ? on : off, taStyle: lang === 'ta' ? on : off,
+      smallStyle: !big ? son : soff, bigStyle: big ? son : soff,
+      setEn: () => this.setState({ lang: 'en' }), setTa: () => this.setState({ lang: 'ta' }),
+      setSmall: () => this.setState({ big: false }), setBig: () => this.setState({ big: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

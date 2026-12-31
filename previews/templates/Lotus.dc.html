@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lotus calm direction</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=Noto+Sans+Tamil:wght@400;600;700&amp;family=Noto+Serif:wght@600&amp;family=Noto+Serif+Tamil:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#9E2A5E}a:hover{color:#6E1C41}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #FBF6EE; font-family: 'Noto Sans', 'Noto Sans Tamil', sans-serif; color: #2A2024; display: flex; flex-direction: column">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #EADFD3">
+    <div style="height: 88px; box-sizing: border-box; padding: 0 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <svg width="48" height="40" viewBox="0 0 48 40" fill="none" stroke="#9E2A5E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M24 4c5 7 5 15 0 24-5-9-5-17 0-24z"></path><path d="M24 28c-6-2-12-8-14-16 7 1 12 6 14 16z"></path><path d="M24 28c6-2 12-8 14-16-7 1-12 6-14 16z"></path><path d="M6 32c8 4 28 4 36 0"></path></svg>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <div style="font-size: 23px; font-weight: 700; line-height: 1.25">{{t.name}}</div>
+          <div style="font-size: 17px; color: #6A5A60">{{t.place}}</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 4px; padding: 4px; background: #F3E6EC; border-radius: 14px" role="group" aria-label="Language">
+        <button onClick="{{setEn}}" aria-pressed="{{isEn}}" style="{{enStyle}}">English</button>
+        <button onClick="{{setTa}}" aria-pressed="{{isTa}}" style="{{taStyle}}">தமிழ்</button>
+      </div>
+    </div>
+    <nav style="height: 54px; padding: 0 64px; display: flex; align-items: center; gap: 34px; font-size: 19px">
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+        <a href="#" style="text-decoration: none; color: #2A2024; padding: 12px 0; border-bottom: {{n.line}}">{{n.label}}</a>
+      </sc-for>
+    </nav>
+  </header>
+  <main style="flex: 1; padding: 48px 80px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 72px; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <div style="font-size: 20px; color: #9E2A5E; font-weight: 600">{{t.welcome}}</div>
+      <h1 style="margin: 0; font-family: 'Noto Serif', 'Noto Serif Tamil', serif; font-size: 48px; line-height: 1.2; font-weight: 600">{{t.deity}}</h1>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <div style="background: #FFFFFF; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #EADFD3">
+          <div style="font-size: 19px; color: #6A5A60">{{t.morning}}</div>
+          <div style="font-size: 30px; font-weight: 700">{{t.mt}}</div>
+        </div>
+        <div style="background: #FFFFFF; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #EADFD3">
+          <div style="font-size: 19px; color: #6A5A60">{{t.evening}}</div>
+          <div style="font-size: 30px; font-weight: 700">{{t.et}}</div>
+        </div>
+      </div>
+      <div style="font-size: 19px; color: #2F5D3A; font-weight: 600">● {{t.today}}</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px">
+        <a href="tel:+919449852102" style="min-height: 60px; padding: 0 28px; border-radius: 999px; background: #9E2A5E; color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>{{t.call}}</a>
+        <a href="#" style="min-height: 60px; padding: 0 28px; border-radius: 999px; border: 2px solid #9E2A5E; text-decoration: none; font-size: 20px; font-weight: 600; display: flex; align-items: center">{{t.dir}}</a>
+        <a href="#" style="min-height: 60px; padding: 0 28px; border-radius: 999px; border: 2px solid #9E2A5E; text-decoration: none; font-size: 20px; font-weight: 600; display: flex; align-items: center">{{t.sloka}}</a>
+      </div>
+    </div>
+    <div data-picture-slot="" style="width: 400px; height: 540px; border-radius: 200px 200px 200px 200px / 260px 260px 140px 140px; background: #F3E6EC; border: 3px solid #E7C3D3; display: flex; align-items: center; justify-content: center; color: #6E1C41; font-size: 18px">Deity photo</div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: 'en' }; }
+  renderVals() {
+    const T = {
+      en: { name: 'Sri BalaTripuraSundari Temple', place: 'Sattamangalam, Maraimalai Nagar', welcome: 'Welcome', deity: 'Sri Bala Tripurasundari', today: 'Open today', morning: 'Morning darshan', evening: 'Evening darshan', mt: '8:30 – 11:30 AM', et: '5:30 – 8:00 PM', call: 'Call the temple', dir: 'Directions', sloka: 'Dhyana Sloka', nav: ['Home', 'About Temple', 'Koti Archana', 'Events', 'Gallery', 'Contact'] },
+      ta: { name: 'ஸ்ரீ பாலாத்ரிபுரஸுந்தரி ஆலயம்', place: 'சட்டமங்கலம், மறைமலை நகர்', welcome: 'வருக', deity: 'அருள்மிகு ஸ்ரீ பாலாத்ரிபுரஸுந்தரி', today: 'இன்று திறந்திருக்கும்', morning: 'காலை தரிசனம்', evening: 'மாலை தரிசனம்', mt: '8:30 – 11:30', et: '5:30 – 8:00', call: 'ஆலயத்தை அழைக்க', dir: 'வழி', sloka: 'தியான ஸ்லோகம்', nav: ['முகப்பு', 'ஆலயம் பற்றி', 'கோடி அர்ச்சனை', 'நிகழ்ச்சிகள்', 'புகைப்படங்கள்', 'தொடர்புக்கு'] }
+    };
+    const lang = this.state.lang;
+    const t = T[lang];
+    const base = 'min-height: 48px; min-width: 104px; padding: 0 18px; border-radius: 10px; font-size: 19px; font-family: inherit; font-weight: 700; cursor: pointer; border: none;';
+    const on = base + ' background: #9E2A5E; color: #FFFFFF;';
+    const off = base + ' background: transparent; color: #6E1C41;';
+    return {
+      t, nav: t.nav.map((label, i) => ({ label, line: i === 0 ? '3px solid #9E2A5E' : '3px solid transparent' })),
+      isEn: lang === 'en', isTa: lang === 'ta',
+      enStyle: lang === 'en' ? on : off, taStyle: lang === 'ta' ? on : off,
+      setEn: () => this.setState({ lang: 'en' }), setTa: () => this.setState({ lang: 'ta' })
+    };
+  }
+}
+</script>
+</body>
+</html>
