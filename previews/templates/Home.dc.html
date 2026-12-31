@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manjal and kumkum homepage</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=Noto+Sans+Tamil:wght@400;600;700&amp;family=Noto+Serif:ital,wght@0,600;0,700;1,400&amp;family=Noto+Serif+Tamil:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A3121A}a:hover{color:#4A0D10}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.stripe{height:8px;background:repeating-linear-gradient(90deg,#B5361C 0 16px,#FFF8EC 16px 32px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:56px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.menu{display:none}
+@media (max-width:760px){.deity{max-width:240px!important}.times{font-size:19px!important}.wrap{padding:0 20px}.hero,.two{grid-template-columns:minmax(0,1fr);gap:28px}.navd{display:none!important}.menu{display:flex!important}.h1{font-size:34px!important}.h2{font-size:26px!important}.sec{padding:44px 0!important}}
+</style>
+</helmet>
+<div style="width: 100%; background: #FFF8EC; font-family: 'Noto Sans', 'Noto Sans Tamil', sans-serif; color: #2B1A12; font-size: 18px; line-height: 1.55">
+  <div class="stripe"></div>
+  <header style="background: #FFF8EC; border-bottom: 1px solid #E6D7BF">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap">
+      <a href="#" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #2B1A12">
+        <div data-picture-slot="" style="width: 60px; height: 60px; flex-shrink: 0; border-radius: 50%; background: #F3E2BE; border: 2px solid #A87C2A; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5A4636">Logo</div>
+        <span style="display: flex; flex-direction: column">
+          <span style="font-family: 'Noto Serif', 'Noto Serif Tamil', serif; font-size: 21px; font-weight: 700; line-height: 1.25">{{t.short}}</span>
+          <span style="font-size: 16px; color: #5A4636">{{t.place}}</span>
+        </span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div style="display: flex; border: 2px solid #A3121A; border-radius: 10px; overflow: hidden" role="group" aria-label="Language">
+          <button onClick="{{setEn}}" aria-pressed="{{isEn}}" style="{{enStyle}}">English</button>
+          <button onClick="{{setTa}}" aria-pressed="{{isTa}}" style="{{taStyle}}">தமிழ்</button>
+        </div>
+        <button class="menu" aria-label="Menu" style="min-height: 48px; padding: 0 14px; border: 2px solid #2B1A12; border-radius: 10px; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; align-items: center; gap: 8px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>{{t.menu}}</button>
+      </div>
+    </div>
+    <nav class="wrap navd" style="display: flex; gap: 32px; font-size: 18px; font-weight: 600; padding-bottom: 12px">
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+        <a href="#" style="text-decoration: none; color: #2B1A12; padding: 8px 0; border-bottom: {{n.line}}">{{n.label}}</a>
+      </sc-for>
+    </nav>
+  </header>
+
+  <section class="sec" style="padding: 56px 0 64px">
+    <div class="wrap hero">
+      <div style="display: flex; flex-direction: column; gap: 22px">
+        <div style="font-size: 17px; font-weight: 700; color: #A3121A; letter-spacing: 0.05em">{{t.welcome}}</div>
+        <h1 class="h1" style="margin: 0; font-family: 'Noto Serif', 'Noto Serif Tamil', serif; font-size: 50px; line-height: 1.18; font-weight: 700">{{t.name}}</h1>
+        <p style="margin: 0; font-size: 20px; color: #4A3A2E; max-width: 34em">{{t.lead}}</p>
+        <div style="background: #F2B705; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
+          <h2 style="margin: 0 0 4px; font-size: 18px; font-weight: 700; letter-spacing: 0.04em">{{t.timings}}</h2>
+          <div class="times" style="display: flex; justify-content: space-between; gap: 12px; font-size: 22px; white-space: nowrap"><span style="font-weight: 700">{{t.morning}}</span><span>{{t.mt}}</span></div>
+          <div style="height: 1px; background: rgba(43,26,18,0.25)"></div>
+          <div class="times" style="display: flex; justify-content: space-between; gap: 12px; font-size: 22px; white-space: nowrap"><span style="font-weight: 700">{{t.evening}}</span><span>{{t.et}}</span></div>
+        </div>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap">
+          <a href="tel:+919449852102" style="min-height: 58px; padding: 0 26px; border-radius: 10px; background: #A3121A; color: #FFFFFF; text-decoration: none; font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>{{t.call}}</a>
+          <a href="#visit" style="min-height: 58px; padding: 0 26px; border-radius: 10px; border: 2px solid #A3121A; text-decoration: none; font-size: 19px; font-weight: 700; display: flex; align-items: center">{{t.dir}}</a>
+        </div>
+      </div>
+      <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px">
+        <div data-picture-slot="" class="deity" style="width: 100%; max-width: 380px; aspect-ratio: 2 / 3; border-radius: 190px 190px 12px 12px; border: 3px solid #A87C2A; background: #F3E2BE; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #5A4636">Hand-painted Bala</div>
+        <figcaption style="font-size: 16px; color: #5A4636">{{t.deity}}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" style="padding: 64px 0; background: #FFFFFF">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+      <h2 class="h2" style="margin: 0; font-family: 'Noto Serif', 'Noto Serif Tamil', serif; font-size: 34px">{{t.festTitle}}</h2>
+      <div class="two">
+        <div style="border: 1px solid #E6D7BF; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px; justify-content: center">
+          <div style="font-size: 15px; font-weight: 700; color: #2F5E2B; letter-spacing: 0.05em">{{t.upcomingLabel}}</div>
+          <p style="margin: 0; font-size: 20px">{{t.noEvents}}</p>
+          <a href="#" style="font-weight: 700">{{t.allEvents}}</a>
+        </div>
+        <div style="border: 1px solid #E6D7BF; border-radius: 12px; padding: 20px; display: flex; gap: 20px; align-items: center">
+          <div data-picture-slot="" style="width: 110px; height: 146px; flex-shrink: 0; background: #F2B705; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #2B1A12">Flyer</div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="font-size: 15px; font-weight: 700; color: #2F5E2B; letter-spacing: 0.05em">{{t.noticeLabel}}</div>
+            <div style="font-size: 21px; font-weight: 700; line-height: 1.3">{{t.flyerTitle}}</div>
+            <a href="#" style="font-weight: 700">{{t.readFlyer}}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding: 64px 0">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+      <h2 class="h2" style="margin: 0; font-family: 'Noto Serif', 'Noto Serif Tamil', serif; font-size: 34px">{{t.exploreTitle}}</h2>
+      <div class="cards">
+        <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+          <a href="#" style="background: #FFFFFF; border: 1px solid #E6D7BF; border-radius: 12px; padding: 22px; text-decoration: none; color: #2B1A12; display: flex; flex-direction: column; gap: 8px; min-height: 150px">
+            <span style="font-size: 21px; font-weight: 700; line-height: 1.3">{{c.title}}</span>
+            <span style="font-size: 17px; color: #4A3A2E; flex: 1">{{c.desc}}</span>
+            <span style="font-weight: 700; color: #A3121A">{{t.open}}&nbsp;→</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding: 72px 0; background: #4A0D10; color: #FFF8EC">
+    <div class="wrap" style="display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+      <div style="font-size: 16px; font-weight: 700; color: #F2B705; letter-spacing: 0.08em">{{t.sloka}}</div>
+      <p style="margin: 0; font-family: 'Noto Serif', serif; font-style: italic; font-size: 23px; line-height: 1.75; white-space: pre-line; max-width: 30em">Aruna Grana Jalai Ranjitha savakasa
+Vithurutha Japa Padiga Pusthakabeethi Hastha
+Ithara Karavaratya Pulla kalhaara Samsthaa
+Nivasathu Hruthi Balaa Nithya Kalyanaa Seela!!</p>
+      <a href="#" style="color: #F2B705; font-weight: 700; min-height: 44px; display: flex; align-items: center">{{t.meaning}}</a>
+    </div>
+  </section>
+
+  <section id="visit" class="sec" style="padding: 64px 0">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+      <h2 class="h2" style="margin: 0; font-family: 'Noto Serif', 'Noto Serif Tamil', serif; font-size: 34px">{{t.visitTitle}}</h2>
+      <div class="two" style="align-items: start">
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <div><div style="font-size: 15px; font-weight: 700; color: #2F5E2B; letter-spacing: 0.05em">{{t.addrLabel}}</div><div style="font-size: 19px">{{t.addr}}</div></div>
+          <div><div style="font-size: 15px; font-weight: 700; color: #2F5E2B; letter-spacing: 0.05em">{{t.phoneLabel}}</div><a href="tel:+919449852102" style="font-size: 21px; font-weight: 700">+91 94498 52102</a></div>
+          <div><div style="font-size: 15px; font-weight: 700; color: #2F5E2B; letter-spacing: 0.05em">{{t.timings}}</div><div style="font-size: 19px">{{t.morning}} {{t.mt}} · {{t.evening}} {{t.et}}</div></div>
+          <a href="#" style="align-self: flex-start; min-height: 56px; padding: 0 24px; border-radius: 10px; background: #A3121A; color: #FFFFFF; text-decoration: none; font-size: 19px; font-weight: 700; display: flex; align-items: center">{{t.openMaps}}</a>
+        </div>
+        <div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; background: #EDE3D1; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #5A4636">Map</div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: #2B1A12; color: #F3E9D8">
+    <div class="stripe"></div>
+    <div class="wrap" style="padding-top: 28px; padding-bottom: 32px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 16px">
+      <span>{{t.rights}}</span>
+      <span style="display: flex; gap: 22px; flex-wrap: wrap"><a href="#" style="color: #F3E9D8">{{t.about}}</a><a href="#" style="color: #F3E9D8">{{t.events}}</a><a href="#" style="color: #F3E9D8">{{t.contact}}</a></span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2820}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: 'en' }; }
+  renderVals() {
+    const T = {
+      en: { short: 'Sri BalaTripuraSundari Temple', place: 'Maraimalai Nagar', menu: 'Menu', welcome: 'WELCOME', name: 'Sri BalaTripuraSundari Temple', lead: 'A temple to Sri Bala Tripurasundari in Sattamangalam, Maraimalai Nagar.', timings: 'DARSHAN TIMINGS', morning: 'Morning', evening: 'Evening', mt: '8:30 AM – 11:30 AM', et: '5:30 PM – 8:00 PM', call: 'Call the temple', dir: 'Get directions', deity: 'Sri Bala Tripurasundari', festTitle: 'Festivals and notices', upcomingLabel: 'UPCOMING', noEvents: 'No events are listed right now.', allEvents: 'See all events\u00a0→', noticeLabel: 'LATEST NOTICE', flyerTitle: 'Navaratri and Dasara 2025 invitation', readFlyer: 'Read the invitation\u00a0→', exploreTitle: 'Explore the temple', open: 'Open', sloka: 'DHYANA SLOKA', meaning: 'Read the meaning\u00a0→', visitTitle: 'Visit the temple', addrLabel: 'ADDRESS', addr: 'Sattamangalam Padappai Road, Sattamangalam, Maraimalai Nagar, Kanchipuram District, Tamil Nadu', phoneLabel: 'PHONE', openMaps: 'Open in Google Maps', rights: '© 2026 Sri BalaTripuraSundari Temple', about: 'About Temple', events: 'Events', contact: 'Contact',
+        nav: ['Home', 'About Temple', 'Koti Archana', 'Events', 'Gallery', 'Contact'],
+        cards: [['Koti Archana', 'Details of the Koti Archana.'], ['Dhyana Sloka', 'Sri Bala\u2019s dhyana sloka, with its meaning.'], ['Saikrithi Sangraha', 'Download the e-book.'], ['Gallery', 'Photos of the temple and festivals.']] },
+      ta: { short: 'ஸ்ரீ பாலாத்ரிபுரஸுந்தரி ஆலயம்', place: 'மறைமலை நகர்', menu: 'பட்டியல்', welcome: 'வருக', name: 'அருள்மிகு ஸ்ரீ பாலாத்ரிபுரஸுந்தரி ஆலயம்', lead: 'சட்டமங்கலம், மறைமலை நகரில் உள்ள ஸ்ரீ பாலாத்ரிபுரஸுந்தரி ஆலயம்.', timings: 'தரிசன நேரம்', morning: 'காலை', evening: 'மாலை', mt: '8:30 – 11:30', et: '5:30 – 8:00', call: 'ஆலயத்தை அழைக்க', dir: 'வழி அறிய', deity: 'ஸ்ரீ பாலாத்ரிபுரஸுந்தரி', festTitle: 'விழாக்கள் மற்றும் அறிவிப்புகள்', upcomingLabel: 'வரவிருப்பவை', noEvents: 'தற்போது நிகழ்ச்சிகள் எதுவும் இல்லை.', allEvents: 'அனைத்து நிகழ்ச்சிகளும்\u00a0→', noticeLabel: 'சமீபத்திய அறிவிப்பு', flyerTitle: 'நவராத்திரி மற்றும் தசரா 2025 அழைப்பிதழ்', readFlyer: 'அழைப்பிதழைப் படிக்க\u00a0→', exploreTitle: 'ஆலயத்தை அறிய', open: 'திறக்க', sloka: 'தியான ஸ்லோகம்', meaning: 'பொருள் படிக்க\u00a0→', visitTitle: 'ஆலயத்திற்கு வருகை', addrLabel: 'முகவரி', addr: 'சட்டமங்கலம் படப்பை சாலை, சட்டமங்கலம், மறைமலை நகர், காஞ்சிபுரம் மாவட்டம், தமிழ்நாடு', phoneLabel: 'தொலைபேசி', openMaps: 'Google Maps-ல் திறக்க', rights: '© 2026 ஸ்ரீ பாலாத்ரிபுரஸுந்தரி ஆலயம்', about: 'ஆலயம் பற்றி', events: 'நிகழ்ச்சிகள்', contact: 'தொடர்புக்கு',
+        nav: ['முகப்பு', 'ஆலயம் பற்றி', 'கோடி அர்ச்சனை', 'நிகழ்ச்சிகள்', 'புகைப்படங்கள்', 'தொடர்புக்கு'],
+        cards: [['கோடி அர்ச்சனை', 'கோடி அர்ச்சனை விவரங்கள்.'], ['தியான ஸ்லோகம்', 'ஸ்ரீ பாலாவின் தியான ஸ்லோகம், பொருளுடன்.'], ['Saikrithi Sangraha', 'மின்னூலைப் பதிவிறக்க.'], ['புகைப்படங்கள்', 'ஆலயம் மற்றும் விழாப் புகைப்படங்கள்.']] }
+    };
+    const lang = this.state.lang;
+    const t = T[lang];
+    const base = 'min-height: 48px; padding: 0 16px; border: none; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer;';
+    const on = base + ' background: #A3121A; color: #FFFFFF;';
+    const off = base + ' background: #FFFFFF; color: #A3121A;';
+    return {
+      t,
+      nav: t.nav.map((label, i) => ({ label, line: i === 0 ? '3px solid #A3121A' : '3px solid transparent' })),
+      cards: t.cards.map(([title, desc]) => ({ title, desc })),
+      isEn: lang === 'en', isTa: lang === 'ta',
+      enStyle: lang === 'en' ? on : off, taStyle: lang === 'ta' ? on : off,
+      setEn: () => this.setState({ lang: 'en' }), setTa: () => this.setState({ lang: 'ta' })
+    };
+  }
+}
+</script>
+</body>
+</html>
